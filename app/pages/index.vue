@@ -528,7 +528,10 @@ const switchLocalePath = useSwitchLocalePath();
 
 const switchLanguage = (code: string) => {
     const path = switchLocalePath(code as 'en');
-    if (path) return navigateTo(path);
+    if (!path) return;
+    // GitHub Pages 301s `/fa` to `/fa/`. Keep the address bar on the same URL
+    // the canonical and sitemap use, so a shared link needs no redirect.
+    return navigateTo(path.endsWith('/') ? path : `${path}/`);
 };
 
 const mainStack = [

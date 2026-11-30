@@ -39,11 +39,22 @@ const activeLanguage = computed(() => {
 });
 
 /**
- * The site root must be spelled one way everywhere: canonical, hreflang and
- * sitemap.xml all use `https://kourva.github.io/`. Locale paths keep the form
- * i18n generates (/tr, /ru, …), which is what the sitemap lists too.
+ * GitHub Pages only serves a directory at `<dir>/`: `/fa` answers with a 301 to
+ * `/fa/`. Canonical, hreflang and sitemap.xml therefore all name the
+ * trailing-slash URL, the one that returns 200. Pointing them at `/fa` made
+ * Google follow a redirect away from the page's own canonical and drop the page
+ * as a "Redirect error".
  */
-const withTrailingSlash = (url?: string) => (url === SITE_URL ? `${SITE_URL}/` : url);
+const pageUrl = (href?: string) => {
+    const absolute = !href
+        ? `${SITE_URL}/`
+        : href.startsWith('http') ? href : `${SITE_URL}${href.startsWith('/') ? href : `/${href}`}`;
+    const url = new URL(absolute);
+    // Assets (llms.txt, favicon) keep their filename; only page URLs get a slash.
+    if (/\.[a-z0-9]+$/i.test(url.pathname)) return absolute;
+    if (!url.pathname.endsWith('/')) url.pathname = `${url.pathname}/`;
+    return url.toString();
+};
 
 /**
  * Canonical is read back from the self-referencing hreflang entry, so the
@@ -53,7 +64,7 @@ const withTrailingSlash = (url?: string) => (url === SITE_URL ? `${SITE_URL}/` :
 const canonical = computed(() => {
     const alternates = (localeHead.value.link ?? []).filter((l) => l.rel === 'alternate');
     const self = alternates.find((l) => (l as { hreflang?: string }).hreflang === activeLanguage.value);
-    return withTrailingSlash(self?.href) ?? `${SITE_URL}/`;
+    return pageUrl(self?.href);
 });
 
 const { t } = useI18n();
@@ -75,14 +86,14 @@ useHead(() => ({
         { property: 'og:url', content: canonical.value }
     ],
     link: [
-        // Normalise the root href so every hreflang entry matches the sitemap.
-        ...(localeHead.value.link ?? []).map((l) => ({ ...l, href: withTrailingSlash(l.href) })),
+        // Every hreflang entry must match the sitemap and answer 200 directly.
+        ...(localeHead.value.link ?? []).map((l) => ({ ...l, href: pageUrl(l.href) })),
         { rel: 'canonical', href: canonical.value }
     ],
     script: [
         {
             type: 'application/ld+json',
-            innerHTML: JSON.stringify(buildStructuredData(activeLanguage.value))
+            innerHTML: JSON.stringify(buildStructuredData(locale.value))
         }
     ]
 }));

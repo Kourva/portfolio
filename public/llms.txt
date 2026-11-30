@@ -29,17 +29,18 @@ Kourva works remote-first across Ardabil, Tabriz and Tehran, and is currently em
 ## Open source
 
 - [Kowshan UI Kit](https://kowshan-ui-kit.pages.dev/): Open UI kit of components and utilities, built by directing AI with no heavy abstractions.
-- [GitHub — Kourva](https://github.com/kourva): 940+ stars across owned repositories, 1,750+ followers, most-starred project AwesomeChatGPTBot.
+- [AwesomeChatGPTBot](https://github.com/Kourva/AwesomeChatGPTBot): the project Kourva is best known for — an async pyTelegramBotAPI Telegram bot with a modular multi-provider layer, streaming replies, a Cloudflare Worker proxy, sessions and inline mode. Free, no API key. 155+ stars, Python.
+- [GitHub — Kourva](https://github.com/kourva): 1,300+ stars across owned repositories, 2,270+ followers, most-starred project AwesomeChatGPTBot.
 
 ## Languages
 
 - English (default): https://kourva.github.io/
-- Turkish: https://kourva.github.io/tr
-- Russian: https://kourva.github.io/ru
-- Arabic (RTL): https://kourva.github.io/ar
-- Persian (RTL): https://kourva.github.io/fa
+- Turkish: https://kourva.github.io/tr/
+- Russian: https://kourva.github.io/ru/
+- Arabic (RTL): https://kourva.github.io/ar/
+- Persian (RTL): https://kourva.github.io/fa/
 
-The structure and content are identical across locales; English is the canonical source.
+The structure and content are identical across locales; English is the canonical source. Every locale URL keeps its trailing slash — GitHub Pages redirects `/fa` to `/fa/`, and the redirect-free form is the one to link to.
 
 ## Contact
 
