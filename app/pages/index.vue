@@ -8,19 +8,19 @@
                     <div class="badges-inner">
                         <NTitle tag="span" variant="overline" color="muted">{{ $t('language.title') }}</NTitle>
                         <div class="badges-row">
-                            <button
+                            <a
                                 v-for="item in locales"
                                 :key="item.code"
-                                type="button"
+                                :href="langHref(item.code)"
                                 class="lang-chip"
                                 :class="{ 'lang-chip--active': item.code === locale }"
                                 :lang="item.language"
                                 :title="item.name"
                                 :aria-current="item.code === locale ? 'true' : undefined"
-                                @click="switchLanguage(item.code)"
+                                @click.prevent="switchLanguage(item.code)"
                             >
                                 {{ item.code.toUpperCase() }}
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </NCard>
@@ -526,13 +526,16 @@ const dir = useResponsiveDirection()
 const { locale, locales } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
 
-const switchLanguage = (code: string) => {
+// GitHub Pages 301s `/fa` to `/fa/`. Keep both the href and the address bar on
+// the same URL the canonical and sitemap use, so crawlers find no redirect and
+// a shared link needs none either.
+const langHref = (code: string) => {
     const path = switchLocalePath(code as 'en');
-    if (!path) return;
-    // GitHub Pages 301s `/fa` to `/fa/`. Keep the address bar on the same URL
-    // the canonical and sitemap use, so a shared link needs no redirect.
-    return navigateTo(path.endsWith('/') ? path : `${path}/`);
+    if (!path) return '/';
+    return path.endsWith('/') ? path : `${path}/`;
 };
+
+const switchLanguage = (code: string) => navigateTo(langHref(code));
 
 const mainStack = [
     { name: 'Python', icon: PythonIcon },
@@ -617,6 +620,7 @@ const digged = [
 
 .lang-chip {
     display: inline-flex;
+    text-decoration: none;
     align-items: center;
     justify-content: center;
     height: 46px;
