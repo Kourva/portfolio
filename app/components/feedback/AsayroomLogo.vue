@@ -15,10 +15,6 @@
     </div>
 </template>
 
-<script setup>
-
-</script>
-
 <style scoped>
 .loading-logo {
     width: 150px;

@@ -11,9 +11,9 @@
 /* @nuxtjs/i18n sets dir="rtl" on <html> for ar and fa, so this whole block is
    inert for en/tr/ru — the dot font stays exactly as designed for LTR. */
 html[dir='rtl'] {
-    --font-rtl: 'Yekan Bakh', 'Inter', system-ui, sans-serif;
+    --font-rtl: 'Yekan Bakh', 'Geist', system-ui, sans-serif;
     --font-display: 'Yekan Bakh', system-ui, sans-serif;
-    --font-body: 'Yekan Bakh', 'Inter', system-ui, sans-serif;
+    --font-body: 'Yekan Bakh', 'Geist', system-ui, sans-serif;
     --font-dot: 'Yekan Bakh', monospace;
     --font-mono: 'Yekan Bakh', ui-monospace, monospace;
 }

@@ -67,14 +67,14 @@ const colorClass = computed(() => `ntitle-color-${props.color}`)
 }
 
 .ntitle-h4 {
-    font-family: var(--font-body, 'Inter');
+    font-family: var(--font-body, 'Geist');
     font-size: var(--fs-xl, 1.25rem);
     font-weight: 500;
     letter-spacing: var(--ls-normal, 0);
 }
 
 .ntitle-h5 {
-    font-family: var(--font-body, 'Inter');
+    font-family: var(--font-body, 'Geist');
     font-size: var(--fs-lg, 1.125rem);
     font-weight: 500;
 }
@@ -88,7 +88,7 @@ const colorClass = computed(() => `ntitle-color-${props.color}`)
 }
 
 .ntitle-body {
-    font-family: var(--font-body, 'Inter');
+    font-family: var(--font-body, 'Geist');
     font-size: var(--fs-base, 1rem);
     font-weight: 400;
     line-height: 1.6;

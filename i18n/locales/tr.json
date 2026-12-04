@@ -8,15 +8,17 @@
   "loading": { "label": "yükleniyor..." },
 
   "header": {
+    "title": "Kourva",
     "role": "Fullstack - Python - Linux"
   },
 
   "about": {
     "overline": "BEN KİMİM",
+    "name": "Kourva - Sahand Farazmehr",
     "p1": "Ben Sahand Farazmehr, internette Kourva olarak tanınıyorum. Geliştirmede altı, Linux'u birincil işletim sistemi olarak kullanmada dokuz yılım var. Saf Python ile, Telegram botlarıyla, Kivy ve Flet ile Android uygulamalarıyla ve kendi ihtiyaçlarımı karşılayan API tabanlı araçlarla başladım. Django ve biraz HTML beni web'e çekti.",
     "p2": "Son üç yıl fullstack geçti: Vue ve Laravel, Odoo ile birlikte, aynı anda iki iş. Son bir buçuk yıldır Vue ve Nuxt'a odaklandım; tek backend geliştiricisi olan küçük bir ekipte ürün çıkarıyorum.",
     "p3": "PHP, JS veya TS'nin her köşesini bildiğimi iddia etmeyeceğim. Gerçek şeyler yapmak için neye ihtiyacım olduğunu biliyorum ve bu beni buraya kadar getirdi.",
-    "updated": "Güncelleme: 18 Kas 2026"
+    "updated": "Güncellendi: 4 Ara 2026"
   },
 
   "style": {
@@ -130,6 +132,19 @@
       "f5": "Kullanıcılara hazır olmak için ne öğrenmeleri ve başarmaları gerektiğini söyler",
       "f6": "Modern, minimal arayüz",
       "cta": "Bu proje geliştirme aşamasında"
+    },
+    "denta": {
+      "title": "Tek Klinik Diş Hekimliği Yönetim Sistemi",
+      "mono": "Django 6 + Nuxt 4",
+      "body": "Tamamen kliniğin kendi bilgisayarında çalışan tek klinikli bir diş hekimliği yönetim sistemi. Kağıt randevu defterini, dağınık elektronik tabloları ve iki-üç ayrı programı tek bir Farsça, sağdan sola çalışan uygulamayla değiştirir: hasta kayıtları, randevu, diş şeması, laboratuvar işleri, mali işler ve raporlar tek yerde. İnternet bağlantısına bağımlı olamayan ve her hekim için abonelik ücreti ödemek istemeyen bir diş hekimi veya küçük bir ekip için tasarlandı.",
+      "f1": "Gün, hafta ve ay görünümlü Celali takvim, ayrıca canlı mevcut/sıradaki hasta şeridi",
+      "f2": "32 dişin tamamında gelişmiş odontogram, yüzey başına bulgular ve tedavi kataloğu",
+      "f3": "Hizmet başına tarifeli tedavi planları, tahmini maliyet ve yazdırılabilir onam/plan PDF'i",
+      "f4": "Gecikmiş teslimat uyarıları ve sipariş anında kaydedilen fiyatla laboratuvar kanbanı",
+      "f5": "Nakit, kart, havale veya sigorta ile ödeme; taksitler ve hasta başına hesap defteri",
+      "f6": "Gerçek tüketimden tükenme tahmini ve düşük stok uyarılarıyla stok yönetimi",
+      "f7": "Tek bir JSON dosyası olarak yedekleme ve geri yükleme, ayrıca yedi palet × üç görünüm",
+      "cta": "Denta'yı Keşfet"
     }
   },
 
@@ -204,5 +219,31 @@
     "tagline": "Kaydırdığın için teşekkürler. Yavaş inşa edildi, basit tutuldu.",
     "note": "Tasarım mı? İşletim sistemimden — Nothing TECH.",
     "copyright": "© {year}"
+  },
+
+  "projectPage": {
+    "back": "Tüm işlere dön",
+    "features": "Bu ne yapıyor",
+    "open": "Devamını oku",
+    "other": "Diğer projeler"
+  },
+  "opensource": {
+    "title": "Açık Kaynak",
+    "body": "Kendi yazdığım depolar. Gerçek kullanıcılar, gerçek yıldızlar, fork yok."
+  },
+
+  "nav": {
+    "work": "İşler",
+    "code": "Kod",
+    "writing": "Yazılar"
+  },
+  "projectsList": {
+    "heading": "Bütün projeler, tek yerde",
+    "body": "Tam liste, kendi göstereceğim sırayla. Her biri ne yaptığını, içinde ne olduğunu ve canlı sürümü varsa bağlantısını gösteren kendi sayfasında açılır."
+  },
+
+  "menu": {
+    "open": "Menü",
+    "close": "Menüyü kapat"
   }
 }

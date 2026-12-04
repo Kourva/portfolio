@@ -30,10 +30,30 @@ export default defineNuxtConfig({
     },
 
     // Every locale route must exist as static HTML, otherwise its hreflang
-    // target 404s and Google drops the whole cluster.
+    // target 404s and Google drops the whole cluster. Project pages are listed
+    // for all five locales too: same page, translated copy, distinct URL.
     nitro: {
         prerender: {
-            routes: ['/', '/tr', '/ru', '/ar', '/fa']
+            routes: [
+                '/',
+                '/tr',
+                '/ru',
+                '/ar',
+                '/fa',
+                ...['', '/tr', '/ru', '/ar', '/fa'].flatMap((prefix) => [
+                    `${prefix}/projects`,
+                    ...['asayroom', 'nigc', 'mahour', 'baam', 'denta'].map(
+                        (slug) => `${prefix}/projects/${slug}`
+                    )
+                ]),
+                // English-only sections: repositories and articles.
+                '/code',
+                ...['awesomechatgptbot', 'onlinesimbot', 'v2raydoprax', 'tempmailbot', 'cloudflare-workers', 'fletgrm'].map(
+                    (slug) => `/code/${slug}`
+                ),
+                '/articles',
+                '/articles/who-i-am'
+            ]
         }
     },
 
@@ -47,8 +67,6 @@ export default defineNuxtConfig({
 
     app: {
         head: {
-            // lang/dir, title, description, og:locale and hreflang are all set
-            // per locale in the layout, from i18n/locales/*.json.
             meta: [
                 { charset: 'utf-8' },
                 { name: 'viewport', content: 'width=device-width, initial-scale=1' },
@@ -60,34 +78,34 @@ export default defineNuxtConfig({
                 { name: 'theme-color', content: '#000000' },
                 { name: 'color-scheme', content: 'dark' },
 
-                // Open Graph — WhatsApp, Telegram, LinkedIn, Slack, Discord, Facebook
-                { property: 'og:type', content: 'profile' },
+                // og:type is set per page (profile on the homepage, article on
+                // an article, website elsewhere) so each page emits exactly one.
                 { property: 'og:site_name', content: `${SITE.handle} — ${SITE.brand}` },
 
                 { property: 'og:image', content: SITE.ogImage },
                 { property: 'og:image:type', content: 'image/png' },
+                // Must match public/og.png exactly (1200×582 from the Figma
+                // export). Keep these two in sync with the file whenever it is
+                // re-exported.
                 { property: 'og:image:width', content: '1200' },
-                { property: 'og:image:height', content: '630' },
+                { property: 'og:image:height', content: '582' },
                 { property: 'og:image:alt', content: SITE.ogImageAlt },
                 { property: 'profile:first_name', content: 'Sahand' },
                 { property: 'profile:last_name', content: 'Farazmehr' },
 
-                // Twitter / X card
                 { name: 'twitter:card', content: 'summary_large_image' },
 
                 { name: 'twitter:image', content: SITE.ogImage },
                 { name: 'twitter:image:alt', content: SITE.ogImageAlt }
             ],
             link: [
-                { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-                { rel: 'apple-touch-icon', href: '/favicon.svg' },
+                { rel: 'icon', href: '/favicon.ico' },
+                { rel: 'apple-touch-icon', type: "image/png", href: '/apple-touch-icon.png' },
                 { rel: 'sitemap', type: 'application/xml', href: `${SITE_URL}/sitemap.xml` },
                 { rel: 'alternate', type: 'text/plain', href: `${SITE_URL}/llms.txt`, title: 'llms.txt' },
-                // Identity links: these tie the GitHub and Telegram accounts to this site.
                 { rel: 'me', href: SITE.github },
                 { rel: 'me', href: SITE.telegram }
             ]
-            // canonical, og:url, og:locale and hreflang are set per locale in the layout.
         }
     },
 

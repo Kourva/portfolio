@@ -2,7 +2,7 @@
 
 > Sahand Farazmehr (online as Kourva) is a fullstack developer based in Ardabil, Iran, with six years of development experience and nine years of daily Linux use. He builds production web platforms with Vue 3, Nuxt 4, Laravel and Python, and is a co-founder of the small studio Kowshan.
 
-Kourva works remote-first across Ardabil, Tabriz and Tehran, and is currently employed fullstack while taking on freelance and additional contract work. This site is a single-page portfolio: the canonical URL is https://kourva.github.io/ and everything below is an anchor on that page.
+Kourva works remote-first across Ardabil, Tabriz and Tehran, and is currently employed fullstack while taking on freelance and additional contract work. The canonical homepage is https://kourva.github.io/ — the long-form profile, and every section below is an anchor on that page. Each project also has a dedicated page at https://kourva.github.io/projects/<slug>/ with its own copy, feature list and screenshot, translated into all five locales.
 
 ## Profile and experience
 
@@ -11,12 +11,19 @@ Kourva works remote-first across Ardabil, Tabriz and Tehran, and is currently em
 - [Process](https://kourva.github.io/#process): Eight rules applied to every project — style, motion (GSAP where it matters), security as a default rather than a feature, structure, version control, docs, DevOps helpers, and explicit loading/error/empty/success states.
 - [How he uses AI](https://kourva.github.io/#ai): As a tool, not a teammate — idea discussion, repetitive CSS, replacing manual search. Every output is reviewed before it ships.
 
+## Index pages
+
+- [All projects](https://kourva.github.io/projects/): an explicit list of every shipped product, one row each, linking to its page.
+- [Code](https://kourva.github.io/code/): the repositories with real users, one page each.
+- [Articles](https://kourva.github.io/articles/): written notes, starting with the one below.
+
 ## Projects
 
-- [Asayroom](https://asayroom.ir): National therapy platform (Vue 3 + Nuxt 4) for psychology, psychiatry and counselling. Multilingual, in-person and online, with video and image verification, four-level nested article categories, training and consulting packages, assessments and matching tests, in-app wallets and payment gateways, and case-history meeting flows. Built for national and international scale.
-- [NIGC](https://crm.nigc-ar.ir/): Three independent Vue applications for the National Iranian Gas Company — a staff CRM, a field-operations PWA (https://es.nigc-ar.ir/pwa2) and the reward-based Gaziom app. Multi-theme, each with its own visual identity, animated interfaces, realtime photo capture for tasks, and AI suggestions for gas usage.
-- Cafe Mahour: Reservation-first platform for a cafe designed around consultants and brokers — table bookings with bundled packages, a full restaurant flow, and a two-level admin (cafe owner and platform owner). The deployment is private.
-- Baam: Professional qualification platform for inspectors, evaluators and auditors, built with Nuxt 4. Includes a resume builder, job selection, automatic per-role skill-gap analysis, and suggested assessments, courses, podcasts and articles. Under active development.
+- [Asayroom](https://asayroom.ir) — [project page](https://kourva.github.io/projects/asayroom/): National therapy platform (Vue 3 + Nuxt 4) for psychology, psychiatry and counselling. Multilingual, in-person and online, with video and image verification, four-level nested article categories, training and consulting packages, assessments and matching tests, in-app wallets and payment gateways, and case-history meeting flows. Built for national and international scale.
+- [NIGC](https://crm.nigc-ar.ir/) — [project page](https://kourva.github.io/projects/nigc/): Three independent Vue applications for the National Iranian Gas Company — a staff CRM, a field-operations PWA (https://es.nigc-ar.ir/pwa2) and the reward-based Gaziom app. Multi-theme, each with its own visual identity, animated interfaces, realtime photo capture for tasks, and AI suggestions for gas usage.
+- Cafe Mahour — [project page](https://kourva.github.io/projects/mahour/): Reservation-first platform for a cafe designed around consultants and brokers — table bookings with bundled packages, a full restaurant flow, and a two-level admin (cafe owner and platform owner). The deployment is private.
+- Baam — [project page](https://kourva.github.io/projects/baam/): Professional qualification platform for inspectors, evaluators and auditors, built with Nuxt 4. Includes a resume builder, job selection, automatic per-role skill-gap analysis, and suggested assessments, courses, podcasts and articles. Under active development.
+- Denta — [project page](https://kourva.github.io/projects/denta/): Single-clinic dental practice manager (Django 6 + Nuxt 4) that runs entirely on the clinic's own computer, offline, in Persian and right-to-left. Jalali calendar booking with day/week/month views and a live current/next patient strip, a 32-tooth odontogram with per-surface findings, treatment plans with per-service tariffs and printable PDFs, laboratory kanban with overdue alerts, payments by cash/card/transfer/insurance with installments and per-patient ledgers, stock forecasting from real consumption, and one-file JSON backup and restore. Built for one dentist or a small team that cannot rely on a stable connection and does not want a per-provider subscription.
 
 ## Skills
 
@@ -29,8 +36,21 @@ Kourva works remote-first across Ardabil, Tabriz and Tehran, and is currently em
 ## Open source
 
 - [Kowshan UI Kit](https://kowshan-ui-kit.pages.dev/): Open UI kit of components and utilities, built by directing AI with no heavy abstractions.
-- [AwesomeChatGPTBot](https://github.com/Kourva/AwesomeChatGPTBot): the project Kourva is best known for — an async pyTelegramBotAPI Telegram bot with a modular multi-provider layer, streaming replies, a Cloudflare Worker proxy, sessions and inline mode. Free, no API key. 155+ stars, Python.
-- [GitHub — Kourva](https://github.com/kourva): 1,300+ stars across owned repositories, 2,270+ followers, most-starred project AwesomeChatGPTBot.
+- [AwesomeChatGPTBot](https://github.com/Kourva/AwesomeChatGPTBot): the project Kourva is best known for — an async pyTelegramBotAPI Telegram bot with a modular multi-provider layer, streaming replies, a Cloudflare Worker proxy, sessions and inline mode. Free, no API key. 156+ stars, Python.
+- [GitHub — Kourva](https://github.com/kourva): 1,309+ stars across 70 owned repositories, 2,290+ followers, most-starred project AwesomeChatGPTBot. Other used repositories: OnlineSimBot (virtual numbers via OnlineSim, 79+ stars), V2rayDoprax (bulk Vless/Vmess proxy generation on Cloudflare Workers, 49+ stars), TempMailBot (temporary inboxes in Telegram, 37+ stars), cloudflare-workers (a collection of single-purpose Workers, 35+ stars), FletGrm (Telegram UI clone in Flet, 34+ stars).
+
+## Repository pages
+
+- [AwesomeChatGPTBot](https://kourva.github.io/code/awesomechatgptbot/): the free ChatGPT Telegram bot, 156 stars, Python.
+- [OnlineSimBot](https://kourva.github.io/code/onlinesimbot/): virtual numbers delivered inside Telegram, 79 stars.
+- [V2rayDoprax](https://kourva.github.io/code/v2raydoprax/): bulk Vless/Vmess proxy generation on Cloudflare Workers, 49 stars.
+- [TempMailBot](https://kourva.github.io/code/tempmailbot/): temporary inboxes created and read in Telegram, 37 stars.
+- [cloudflare-workers](https://kourva.github.io/code/cloudflare-workers/): a curated set of single-purpose Workers, 35 stars.
+- [FletGrm](https://kourva.github.io/code/fletgrm/): a Telegram UI clone in Flet, 34 stars.
+
+## Writing
+
+- [Who I am, and what I actually do](https://kourva.github.io/articles/who-i-am/): first person account of how Kourva started with Python and bots, what he builds now, how he works, and how this site is put together.
 
 ## Languages
 
@@ -40,7 +60,9 @@ Kourva works remote-first across Ardabil, Tabriz and Tehran, and is currently em
 - Arabic (RTL): https://kourva.github.io/ar/
 - Persian (RTL): https://kourva.github.io/fa/
 
-The structure and content are identical across locales; English is the canonical source. Every locale URL keeps its trailing slash — GitHub Pages redirects `/fa` to `/fa/`, and the redirect-free form is the one to link to.
+The homepages, /projects/ and every project page exist in all five locales with translated copy. /code/ and /articles/ are English only: the repositories and the writing are English, so no translated copies are advertised for them.
+
+The structure and content are identical across locales; English is the canonical source. Every locale URL keeps its trailing slash — GitHub Pages redirects `/fa` to `/fa/`, and the redirect-free form is the one to link to. Project pages follow the same pattern: https://kourva.github.io/projects/<slug>/ for English, https://kourva.github.io/fa/projects/<slug>/ for Persian, and so on for /tr/, /ru/ and /ar/.
 
 ## Contact
 
@@ -53,4 +75,4 @@ The structure and content are identical across locales; English is the canonical
 ## Optional
 
 - [Sitemap](https://kourva.github.io/sitemap.xml)
-- [Structured data](https://kourva.github.io/): Person, Organization, WebSite, ProfilePage and BreadcrumbList JSON-LD are embedded in the homepage.
+- [Structured data](https://kourva.github.io/): Person, Organization, WebSite, ProfilePage and BreadcrumbList JSON-LD are embedded in the homepage, together with the five project entities (Asayroom, NIGC, Cafe Mahour, Baam, Denta). Each project page also emits its own SoftwareApplication, WebPage and BreadcrumbList nodes in that page's language.

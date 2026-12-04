@@ -8,15 +8,17 @@
   "loading": { "label": "loading..." },
 
   "header": {
+    "title": "Kourva",
     "role": "Fullstack - Python - Linux"
   },
 
   "about": {
     "overline": "WHO AM I",
+    "name": "Kourva - Sahand Farazmehr",
     "p1": "I'm Sahand Farazmehr, known online as Kourva. Six years into development, nine into Linux as my primary OS. I started with pure Python, Telegram bots, Android apps with Kivy and Flet, and API-driven tools that scratched my own itches. Django and a bit of HTML pulled me toward the web.",
     "p2": "The last three years have been fullstack: Vue and Laravel alongside Odoo, two jobs at once. The last year and a half, I've focused on Vue and Nuxt, shipping in a small team with one backend developer.",
     "p3": "I won't pretend to know every inch of PHP, JS, or TS. I know what I need to build real things, and that's carried me this far.",
-    "updated": "Updated: Nov 18 2026"
+    "updated": "Updated: Dec 4 2026"
   },
 
   "style": {
@@ -130,6 +132,19 @@
       "f5": "Tells users what to learn and achieve to be ready",
       "f6": "Modern, minimal interface",
       "cta": "This project is under the development"
+    },
+    "denta": {
+      "title": "Single-Clinic Dental Practice Manager",
+      "mono": "Django 6 + Nuxt 4",
+      "body": "A single-clinic dental practice manager that runs entirely on the clinic's own computer. It replaces the paper appointment book, loose spreadsheets, and two or three separate programs with one Persian, right-to-left app: patient records, booking, charting, lab work, money, and reports in one place. Built for one dentist or a small team that cannot depend on a stable internet connection and does not want a per-provider subscription.",
+      "f1": "Jalali calendar with day, week, and month views, plus live current/next patient strip",
+      "f2": "Advanced odontogram on all 32 teeth with per-surface findings and treatment catalogue",
+      "f3": "Treatment plans with per-service tariffs, estimated cost, and printable consent/plan PDF",
+      "f4": "Laboratory kanban with overdue-delivery alerts and price snapshotted at order time",
+      "f5": "Payments by cash, card, transfer, or insurance, with installments and per-patient ledger",
+      "f6": "Stock management with depletion forecast from real consumption and low-stock alerts",
+      "f7": "Backup and restore as a single JSON file, plus seven palettes × three appearances",
+      "cta": "Explore Denta"
     }
   },
 
@@ -204,5 +219,31 @@
     "tagline": "Thanks for scrolling. Built slow, kept simple.",
     "note": "Design? It's by my OS — Nothing TECH.",
     "copyright": "© {year}"
+  },
+
+  "projectPage": {
+    "back": "Back to all work",
+    "features": "What this does",
+    "open": "Read more",
+    "other": "Other projects"
+  },
+  "opensource": {
+    "title": "Open Source",
+    "body": "Repositories I wrote myself. Real users, real stars, no forks."
+  },
+
+  "nav": {
+    "work": "Work",
+    "code": "Code",
+    "writing": "Writing"
+  },
+  "projectsList": {
+    "heading": "Every project, one place",
+    "body": "The full list, in the order I would show it. Each one opens a page with what it does, what is inside, and the live link when there is one."
+  },
+
+  "menu": {
+    "open": "Menu",
+    "close": "Close menu"
   }
 }

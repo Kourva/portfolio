@@ -9,7 +9,26 @@
  * Every URL this site emits (canonical, hreflang, sitemap, llms.txt) therefore
  * uses the trailing-slash form — the exact URL that answers with 200.
  */
+import ar from '../../i18n/locales/ar.json'
+import en from '../../i18n/locales/en.json'
+import fa from '../../i18n/locales/fa.json'
+import ru from '../../i18n/locales/ru.json'
+import tr from '../../i18n/locales/tr.json'
+
 export const SITE_URL = 'https://kourva.github.io'
+
+/**
+ * The visible page copy already lives in i18n/locales/*.json, including the
+ * <title> and description for each language. Reading them here instead of
+ * retyping them keeps one copy: a change in a locale file reaches <head>,
+ * JSON-LD and hreflang without a second edit drifting out of sync.
+ */
+const MESSAGES = { en, fa, tr, ru, ar }
+
+const pageMeta = (code: keyof typeof MESSAGES) => ({
+    title: MESSAGES[code].meta.title,
+    description: MESSAGES[code].meta.description
+})
 
 export const SITE = {
     url: SITE_URL,
@@ -18,12 +37,9 @@ export const SITE = {
     nativeName: 'سهند فرازمهر',
     handle: 'Kourva',
     brand: 'Kowshan',
-    title: 'Sahand Farazmehr (Kourva) — Fullstack Python Developer',
+    title: MESSAGES.en.meta.title,
     shortTitle: 'Kourva — Fullstack Python Developer',
-    description:
-        'Sahand Farazmehr (Kourva) — fullstack Python developer building production platforms with Django, Vue 3, Nuxt 4 and Laravel. Six years in, remote-first from Iran.',
-    ogDescription:
-        'Fullstack Python developer: Django, Vue 3, Nuxt 4 and Laravel. Real platforms for therapy, energy, and hospitality — not demos.',
+    description: MESSAGES.en.meta.description,
     email: 'realkourva@proton.me',
     city: 'Ardabil',
     region: 'Ardabil',
@@ -35,8 +51,13 @@ export const SITE = {
     ogImage: `${SITE_URL}/og.png`,
     ogImageAlt:
         'Kourva — Sahand Farazmehr, fullstack Vue and Nuxt developer, portfolio homepage',
+    // Square avatar used for the Person entity. It is the identity image he
+    // uses online, not a headshot; Google accepts either for `Person.image`.
+    avatar: `${SITE_URL}/profile.jpeg`,
+    avatarSize: 460,
     // Full ISO 8601 with the Iran offset — Google requires a datetime, not a bare date.
-    lastUpdated: '2026-11-30T00:00:00+03:30',
+    lastUpdated: '2026-12-04T00:00:00+03:30',
+    // Same date as sitemap.xml <lastmod> and humans.txt; bump all three together.
     locale: 'en_US'
 } as const
 
@@ -46,6 +67,8 @@ export type LocaleSeo = {
     /** Open Graph locale, e.g. fa_IR. */
     ogLocale: string
     jobTitle: string
+    /** Mirrors meta.title in i18n/locales/<code>.json, so the JSON-LD page name matches <title>. */
+    title: string
     /** Mirrors meta.description in i18n/locales/<code>.json. */
     description: string
 }
@@ -61,53 +84,52 @@ export const LOCALE_SEO: Record<string, LocaleSeo> = {
         lang: 'en-US',
         ogLocale: 'en_US',
         jobTitle: 'Fullstack Python Developer',
-        description: SITE.description
+        ...pageMeta('en')
     },
     tr: {
         lang: 'tr-TR',
         ogLocale: 'tr_TR',
         jobTitle: 'Fullstack Python Geliştirici',
-        description:
-            "Sahand Farazmehr (Kourva) — Django, Vue 3, Nuxt 4 ve Laravel ile üretim platformları geliştiren fullstack Python geliştiricisi. Altı yıllık deneyim, İran'dan uzaktan."
+        ...pageMeta('tr')
     },
     ru: {
         lang: 'ru-RU',
         ogLocale: 'ru_RU',
         jobTitle: 'Фулстек Python разработчик',
-        description:
-            'Саханд Фаразмехр (Kourva) — фулстек Python-разработчик, создающий продакшн-платформы на Django, Vue 3, Nuxt 4 и Laravel. Шесть лет опыта, удалённо из Ирана.'
+        ...pageMeta('ru')
     },
     ar: {
         lang: 'ar-SA',
         ogLocale: 'ar_SA',
         jobTitle: 'مطوّر بايثون فل ستاك',
-        description:
-            'سهند فرازمهر (كورفا) — مطوّر بايثون فل ستاك يبني منصّات إنتاجية بـ Django وVue 3 وNuxt 4 وLaravel. ست سنوات خبرة، عن بُعد من إيران.'
+        ...pageMeta('ar')
     },
     fa: {
         lang: 'fa-IR',
         ogLocale: 'fa_IR',
         jobTitle: 'توسعه‌دهنده فول‌استک پایتون',
-        description:
-            'سهند فرازمهر (کوروا) — توسعه‌دهنده فول‌استک پایتون که با جنگو، Vue 3، Nuxt 4 و Laravel پلتفرم‌های واقعی می‌سازد. شش سال تجربه، دورکاری از ایران.'
+        ...pageMeta('fa')
     }
 }
 
 const PERSON_ID = `${SITE_URL}/#person`
 const ORG_ID = `${SITE_URL}/#organization`
 const WEBSITE_ID = `${SITE_URL}/#website`
-const PROFILE_ID = `${SITE_URL}/#profilepage`
-const BREADCRUMB_ID = `${SITE_URL}/#breadcrumb`
 
 /**
  * One @graph instead of five separate <script> blocks: every node is wired by
  * @id, so Google reads Person, Kowshan, the site and the projects as a single
  * connected entity instead of orphaned fragments.
  */
-export const buildStructuredData = (localeCode: string = 'en') => {
+export const buildStructuredData = (localeCode: string = 'en', pageUrl: string = SITE.home) => {
     const locale = LOCALE_SEO[localeCode] ?? LOCALE_SEO.en
     const inLanguage = locale.lang
     const jobTitle = locale.jobTitle
+    // The ProfilePage node describes the page it is emitted on, so /fa/ and /
+    // each get their own @id and url instead of both pointing at the English
+    // home. Person, Kowshan and WebSite stay site-wide, as they should.
+    const profileId = `${pageUrl}#profilepage`
+    const breadcrumbId = `${pageUrl}#breadcrumb`
 
     return {
         '@context': 'https://schema.org',
@@ -116,11 +138,21 @@ export const buildStructuredData = (localeCode: string = 'en') => {
                 '@type': 'Person',
                 '@id': PERSON_ID,
                 name: SITE.name,
+                // Split as well as whole: Google reconciles a bare "Sahand" or
+                // "Farazmehr" query against these, where alternateName needs the
+                // full string.
+                givenName: 'Sahand',
+                familyName: 'Farazmehr',
                 // Latin, Persian and Cyrillic spellings, so a name search in any of
                 // the site's languages resolves to this person.
-                alternateName: [SITE.handle, SITE.name, SITE.nativeName, 'Саханд Фаразмехр', 'k0urv4'],
+                alternateName: [SITE.handle, SITE.nativeName, 'Саханд Фаразмехр', 'k0urv4'],
                 url: SITE.home,
-                image: SITE.ogImage,
+                image: {
+                    '@type': 'ImageObject',
+                    url: SITE.avatar,
+                    width: SITE.avatarSize,
+                    height: SITE.avatarSize
+                },
                 jobTitle,
                 description: locale.description,
                 email: `mailto:${SITE.email}`,
@@ -173,13 +205,13 @@ export const buildStructuredData = (localeCode: string = 'en') => {
                         '@type': 'InteractionCounter',
                         name: 'GitHub followers',
                         interactionType: { '@type': 'FollowAction' },
-                        userInteractionCount: 2278
+                        userInteractionCount: 2290
                     },
                     {
                         '@type': 'InteractionCounter',
                         name: 'GitHub stars earned',
                         interactionType: { '@type': 'LikeAction' },
-                        userInteractionCount: 1305
+                        userInteractionCount: 1309
                     }
                 ],
                 // knownFor is not a Schema.org property; subjectOf is the valid link
@@ -192,7 +224,7 @@ export const buildStructuredData = (localeCode: string = 'en') => {
                     name: 'AwesomeChatGPTBot',
                     alternateName: 'Free ChatGPT Telegram bot',
                     description:
-                        'Async pyTelegramBotAPI bot with a modular multi-provider layer, streaming, a Cloudflare Worker proxy, sessions and inline mode. Free, no API key — 155 stars on GitHub.',
+                        'Async pyTelegramBotAPI bot with a modular multi-provider layer, streaming, a Cloudflare Worker proxy, sessions and inline mode. Free, no API key — 156 stars on GitHub.',
                     keywords:
                         'Telegram bot, pyTelegramBotAPI, ChatGPT bot, streaming, Python, Cloudflare Worker proxy, inline mode',
                     url: 'https://github.com/Kourva/AwesomeChatGPTBot',
@@ -209,9 +241,10 @@ export const buildStructuredData = (localeCode: string = 'en') => {
                 url: SITE.home,
                 logo: {
                     '@type': 'ImageObject',
-                    url: `${SITE_URL}/favicon.svg`,
-                    width: 56,
-                    height: 56
+                    // Raster, not SVG: Google's logo guidelines reject SVG for Organization.logo.
+                    url: `${SITE_URL}/logo.png`,
+                    width: 195,
+                    height: 182
                 },
                 image: SITE.ogImage,
                 description:
@@ -233,7 +266,12 @@ export const buildStructuredData = (localeCode: string = 'en') => {
                     minValue: 3,
                     maxValue: 4
                 },
-                sameAs: [SITE.github, SITE.instagram, SITE.uiKit],
+                sameAs: [
+                    SITE.github,
+                    'https://github.com/kowshan',
+                    SITE.instagram,
+                    SITE.uiKit
+                ],
                 contactPoint: [
                     {
                         '@type': 'ContactPoint',
@@ -256,9 +294,9 @@ export const buildStructuredData = (localeCode: string = 'en') => {
             },
             {
                 '@type': 'ProfilePage',
-                '@id': PROFILE_ID,
-                url: SITE.home,
-                name: localizedPageTitle(localeCode),
+                '@id': profileId,
+                url: pageUrl,
+                name: locale.title,
                 description: locale.description,
                 isPartOf: { '@id': WEBSITE_ID },
                 about: { '@id': PERSON_ID },
@@ -269,10 +307,10 @@ export const buildStructuredData = (localeCode: string = 'en') => {
                     '@type': 'ImageObject',
                     url: SITE.ogImage,
                     width: 1200,
-                    height: 630,
+                    height: 582,
                     caption: SITE.ogImageAlt
                 },
-                breadcrumb: { '@id': BREADCRUMB_ID },
+                breadcrumb: { '@id': breadcrumbId },
                 hasPart: [
                     {
                         '@type': 'SoftwareApplication',
@@ -321,27 +359,36 @@ export const buildStructuredData = (localeCode: string = 'en') => {
                         description:
                             'Professional qualification platform for inspectors, evaluators and auditors: resume builder, job selection and automatic skill-gap analysis.',
                         author: { '@id': PERSON_ID }
+                    },
+                    {
+                        // Runs on the clinic's own machine: offline-first, not a hosted SaaS.
+                        '@type': 'SoftwareApplication',
+                        name: 'Denta',
+                        alternateName: 'Denta clinic management',
+                        applicationCategory: 'HealthApplication',
+                        operatingSystem: 'Web (self-hosted, offline-capable)',
+                        description:
+                            'Single-clinic dental practice manager for Persian, right-to-left clinics. Jalali calendar booking with day/week/month views, a 32-tooth odontogram with per-surface findings, treatment plans with tariffs and PDFs, laboratory kanban, payments with installments and insurance, stock forecasting with depletion alerts, and one-file JSON backup. Django 6 + Nuxt 4.',
+                        keywords:
+                            'dental clinic software, practice management, odontogram, Jalali calendar, self-hosted, offline, Persian RTL, Django, Nuxt',
+                        softwareRequirements: 'Runs locally on the clinic computer, no internet required',
+                        inLanguage: 'fa-IR',
+                        author: { '@id': PERSON_ID }
                     }
                 ]
             },
             {
                 '@type': 'BreadcrumbList',
-                '@id': BREADCRUMB_ID,
+                '@id': breadcrumbId,
                 itemListElement: [
                     {
                         '@type': 'ListItem',
                         position: 1,
                         name: 'Home',
-                        item: SITE.home
+                        item: pageUrl
                     }
                 ]
             }
         ]
     }
-}
-
-/** Page title in the same language as the page, so a localized SERP snippet reads naturally. */
-function localizedPageTitle(localeCode: string) {
-    const locale = LOCALE_SEO[localeCode] ?? LOCALE_SEO.en
-    return localeCode === 'en' ? SITE.title : `${SITE.name} — ${locale.jobTitle}`
 }

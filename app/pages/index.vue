@@ -1,9 +1,42 @@
 <template>
     <main class="home">
+        <div class="home__wave" aria-hidden="true">
+            <svg class="home__wave-svg home__wave-svg--desktop" viewBox="0 0 1440 1200" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="waveGradDesktop" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%"  stop-color="var(--color-accent)" stop-opacity="0.18" />
+                        <stop offset="60%" stop-color="var(--color-accent)" stop-opacity="0.06" />
+                        <stop offset="100%" stop-color="var(--color-accent)" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+                <path
+                    d="M0,0 C240,120 480,60 720,140 C960,220 1200,80 1440,180 L1440,1200 L0,1200 Z"
+                    fill="url(#waveGradDesktop)"
+                />
+            </svg>
+
+            <svg class="home__wave-svg home__wave-svg--mobile" viewBox="0 0 400 1200" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="waveGradMobile" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%"  stop-color="var(--color-accent)" stop-opacity="0.20" />
+                        <stop offset="55%" stop-color="var(--color-accent)" stop-opacity="0.07" />
+                        <stop offset="100%" stop-color="var(--color-accent)" stop-opacity="0" />
+                    </linearGradient>
+                </defs>
+                <path
+                    d="M0,0 C80,90 160,40 240,100 C320,160 360,80 400,120 L400,1200 L0,1200 Z"
+                    fill="url(#waveGradMobile)"
+                />
+            </svg>
+        </div>
         <div class="container">
+            <!-- Intro card -->
             <NLayout direction="v">
-                <!-- Language first, then the bridge connects it to WHO AM I:
-                     inside the section they share a flex column with no gap. -->
+                <NCard size="badges">
+                    <NNumber :value="digits"/>
+                    <NTitle variant="body" color="muted">{{ dateLabel }}</NTitle>
+                </NCard>
+                <NBridge direction="v"/>
                 <NCard size="badges">
                     <div class="badges-inner">
                         <NTitle tag="span" variant="overline" color="muted">{{ $t('language.title') }}</NTitle>
@@ -25,9 +58,9 @@
                     </div>
                 </NCard>
                 <NBridge direction="v" />
-                <NCard id="about" size="wide">
+                <NCard id="about" size="wide" variant="liquid-glass">
                     <NTitle tag="span" variant="overline" color="muted">{{ $t('about.overline') }}</NTitle>
-                    <NTitle tag="h1" variant="dot" style="margin-top: 12px">Kourva</NTitle>
+                    <NTitle tag="h1" variant="dot" style="margin-top: 12px">{{ $t('about.name') }}</NTitle>
                     <div class="about-body">
                         <NTitle tag="p" variant="body" color="secondary" style="margin-top: 16px">
                             {{ $t('about.p1') }}
@@ -66,7 +99,7 @@
             </NLayout>
 
             <NLayout id="approach" direction="h">
-                <NCard size="left" variant="accent">
+                <NCard size="left" variant="accent" >
                     <NTitle tag="span" variant="overline" color="muted">{{ $t('style.overline') }}</NTitle>
                     <NTitle tag="h2" variant="dot" style="margin-top: 12px">{{ $t('style.title') }}</NTitle>
                     <NTitle tag="p" variant="body" color="secondary" style="margin-top: 12px">
@@ -74,7 +107,7 @@
                     </NTitle>
                 </NCard>
                 <NBridge :direction="dir" />
-                <NCard size="right">
+                <NCard size="right" variant="liquid-glass">
                     <NTitle tag="span" variant="overline" color="muted">{{ $t('rules.overline') }}</NTitle>
                     <NTitle tag="p" variant="body" color="secondary" style="margin-top: 12px">
                         {{ $t('rules.p1') }}
@@ -126,7 +159,7 @@
             <NLayout direction="h">
                 <NCard size="thin" variant="dotted">
                     <NTitle tag="h3" variant="dot" style="margin-top: 12px">Asayroom</NTitle>
-                                            <NTitle tag="p" variant="mono" color="muted" style="margin-top: 8px">
+                        <NTitle tag="p" variant="mono" color="muted" style="margin-top: 8px">
                         {{ $t('projects.asayroom.mono') }}
                     </NTitle>
                     <div class="project-icon-slot">
@@ -157,7 +190,20 @@
                             :label="$t('projects.asayroom.cta')"
                             variant="default"
                         />
+                        <NButton
+                            tag="a"
+                            :href="projectHref('asayroom')"
+                            :label="$t('projectPage.open')"
+                            variant="outline"
+                        />
                     </div>
+                    <NImage
+                        src="/projects/asayroom.webp"
+                        alt="Asayroom landing"
+                        :width="1920"
+                        :height="925"
+                        ratio="auto"
+                    />
                 </NCard>
             </NLayout>
 
@@ -197,7 +243,20 @@
                                 rel="noopener noreferrer"
                                 variant="default"
                             />
+                            <NButton
+                                tag="a"
+                                :href="projectHref('nigc')"
+                                :label="$t('projectPage.open')"
+                                variant="outline"
+                            />
                         </div>
+                        <NImage
+                            src="/projects/nigc.webp"
+                            alt="NIGC landing"
+                            :width="1920"
+                            :height="925"
+                            ratio="auto"
+                        />
                     </NCard>
                     <NBridge :direction="dir" />
                     <NCard size="thin" variant="dotted">
@@ -231,7 +290,7 @@
                         {{ $t('projects.mahour.mono') }}
                     </NTitle>
                     <div class="project-icon-slot">
-                        <CafeMahourLogo size="120" dot-color="#C5A981" bg-color="#129A42"/>
+                        <CafeMahourLogo/>
                     </div>
                 </NCard>
                 <NBridge :direction="dir" />
@@ -253,6 +312,12 @@
                             :label="$t('projects.mahour.cta')"
                             variant="default"
                             disabled
+                        />
+                        <NButton
+                            tag="a"
+                            :href="projectHref('mahour')"
+                            :label="$t('projectPage.open')"
+                            variant="outline"
                         />
                     </div>
                 </NCard>
@@ -279,7 +344,20 @@
                             variant="default"
                             disabled
                         />
+                        <NButton
+                            tag="a"
+                            :href="projectHref('baam')"
+                            :label="$t('projectPage.open')"
+                            variant="outline"
+                        />
                     </div>
+                    <NImage
+                        src="/projects/baam.webp"
+                        alt="Baam landing"
+                        :width="1920"
+                        :height="925"
+                        ratio="auto"
+                    />
                 </NCard>
                 <NBridge :direction="dir" />
                 <NCard size="thin" variant="dotted">
@@ -291,6 +369,81 @@
                         <BaamLogo size="120" dot-color="#499df3"/>
                     </div>
                 </NCard>
+            </NLayout>
+            
+            <!-- Denta -->
+            <NLayout direction="h">
+                <NCard size="thin" variant="dotted">
+                    <NTitle tag="h3" variant="dot" style="margin-top: 12px">Denta</NTitle>
+                        <NTitle tag="p" variant="mono" color="muted" style="margin-top: 8px">
+                        {{ $t('projects.denta.mono') }}
+                    </NTitle>
+                    <div class="project-icon-slot">
+                        <DentaLogo/>
+                    </div>
+                </NCard>
+                <NBridge :direction="dir" />
+                <NCard size="grow">
+                    <NTitle tag="h3" variant="h4">{{ $t('projects.denta.title') }}</NTitle>
+                    <NTitle tag="p" variant="body" color="secondary" style="margin-top: 12px">
+                        {{ $t('projects.denta.body') }}
+                    </NTitle>
+                    <ul class="project-features">
+                        <li>{{ $t('projects.denta.f1') }}</li>
+                        <li>{{ $t('projects.denta.f2') }}</li>
+                        <li>{{ $t('projects.denta.f3') }}</li>
+                        <li>{{ $t('projects.denta.f4') }}</li>
+                        <li>{{ $t('projects.denta.f5') }}</li>
+                        <li>{{ $t('projects.denta.f6') }}</li>
+                        <li>{{ $t('projects.denta.f7') }}</li>
+                    </ul>
+                    <div class="buttons">
+                        <NButton
+                            :label="$t('projects.denta.cta')"
+                            variant="default"
+                            disabled
+                        />
+                        <NButton
+                            tag="a"
+                            :href="projectHref('denta')"
+                            :label="$t('projectPage.open')"
+                            variant="outline"
+                        />
+                    </div>
+                    <NImage
+                        src="/projects/denta.webp"
+                        alt="Denta dashboard: Jalali day view with the current and next patient strip"
+                        :width="1910"
+                        :height="920"
+                        ratio="auto"
+                    />
+                </NCard>
+            </NLayout>
+
+            <!-- Open source: static, hand-written cards. Third-party embed
+                 widgets (github-readme-stats, iframes) add render-blocking
+                 requests and give search engines nothing to read. -->
+            <NLayout id="opensource" direction="v">
+                <NTitle tag="h2" variant="dot" style="margin-top: 12px">
+                    {{ $t('opensource.title') }}
+                </NTitle>
+                <NTitle tag="p" variant="body" color="secondary" style="margin-top: 12px">
+                    {{ $t('opensource.body') }}
+                </NTitle>
+
+                <ul class="repo-grid">
+                    <li v-for="repo in repos" :key="repo.name">
+                        <a class="repo" :href="repo.url" target="_blank" rel="noopener noreferrer">
+                            <span class="repo-head">
+                                <span class="repo-name">
+                                    {{ repo.name }}
+                                    <span class="repo-stars">{{ repo.stars }} ★</span>
+                                </span>
+                                <span class="repo-note">{{ repo.note }}</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
             </NLayout>
 
             <NLayout id="stack" direction="v">
@@ -450,6 +603,17 @@
 
                 <NBridge direction="v" />
 
+                <NCard size="badges">
+                    <NImage
+                        src="/logo.svg"
+                        alt="Kourva"
+                        ratio="square"
+                        variant="dotted"
+                    />
+                </NCard>
+
+                <NBridge direction="v"/>
+
                 <NCard id="contact" size="wide" variant="dotted-red">
                     <NTitle tag="span" variant="overline">{{ $t('contact.overline') }}</NTitle>
                     <NTitle tag="h3" variant="dot" color="accent" style="margin-top: 12px">
@@ -513,6 +677,8 @@ import NButton from '~/components/nothing/NButton.vue';
 import NigcLogo from '~/components/feedback/NigcLogo.vue';
 import CafeMahourLogo from '~/components/feedback/CafeMahourLogo.vue';
 import BaamLogo from '~/components/feedback/BaamLogo.vue';
+import NNumber from '~/components/nothing/NNumber.vue';
+import DentaLogo from '~/components/feedback/DentaLogo.vue';
 
 definePageMeta({
     name: 'home',
@@ -520,15 +686,16 @@ definePageMeta({
 })
 
 const dir = useResponsiveDirection()
-
-// Language switcher: navigates to the prefixed route of the chosen locale, so
-// every language is a real, crawlable URL (/tr, /ru, /ar, /fa).
 const { locale, locales } = useI18n();
 const switchLocalePath = useSwitchLocalePath();
+const localePath = useLocalePath();
 
-// GitHub Pages 301s `/fa` to `/fa/`. Keep both the href and the address bar on
-// the same URL the canonical and sitemap use, so crawlers find no redirect and
-// a shared link needs none either.
+/** GitHub Pages 301s a directory without its slash, so links carry it. */
+const projectHref = (slug: string) => {
+    const path = localePath(`/projects/${slug}`);
+    return path.endsWith('/') ? path : `${path}/`;
+};
+
 const langHref = (code: string) => {
     const path = switchLocalePath(code as 'en');
     if (!path) return '/';
@@ -556,6 +723,48 @@ const process = [
     { key: 'state', variant: 'default' as const }
 ]
 
+// Top repositories, read from the GitHub API on 2026-12-04. Names, star counts
+// and descriptions stay in English on every locale: they are the repositories'
+// own metadata, not site copy.
+const repos = [
+    {
+        name: 'AwesomeChatGPTBot',
+        stars: 156,
+        url: 'https://github.com/Kourva/AwesomeChatGPTBot',
+        note: 'Async pyTelegramBotAPI bot with a modular multi-provider layer, streaming, a Cloudflare Worker proxy, sessions and inline mode.'
+    },
+    {
+        name: 'OnlineSimBot',
+        stars: 79,
+        url: 'https://github.com/Kourva/OnlineSimBot',
+        note: 'Telegram bot that hands out virtual numbers through OnlineSim, with per-country selection.'
+    },
+    {
+        name: 'V2rayDoprax',
+        stars: 49,
+        url: 'https://github.com/Kourva/V2rayDoprax',
+        note: 'Generates thousands of Vless/Vmess proxies at once on Cloudflare Workers, plus helper tools.'
+    },
+    {
+        name: 'TempMailBot',
+        stars: 37,
+        url: 'https://github.com/Kourva/TempMailBot',
+        note: 'Temporary inboxes inside Telegram: create an address and read the mail without leaving the chat.'
+    },
+    {
+        name: 'cloudflare-workers',
+        stars: 35,
+        url: 'https://github.com/Kourva/cloudflare-workers',
+        note: 'A collection of small, single-purpose Workers — each folder does one thing well.'
+    },
+    {
+        name: 'FletGrm',
+        stars: 34,
+        url: 'https://github.com/Kourva/FletGrm',
+        note: 'A Telegram UI clone in Flet with dynamic data and working chat screens.'
+    }
+]
+
 // Tool names stay literal (they are proper nouns); tag + note come from i18n.
 const digged = [
     { key: 'django', name: 'Django' },
@@ -567,11 +776,51 @@ const digged = [
     { key: 'security', name: 'XSS / SQLi / IDOR / DDoS' },
     { key: 'infra', name: 'Load Balancing' }
 ]
+
+const { digits, dateLabel, timeLabel } = useClockDigits(locale.value);
 </script>
 
 <style scoped>
 .home {
     padding-block: var(--space-16);
+}
+
+.home__wave {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.home__wave-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.home__wave-svg--mobile {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    .home__wave {
+        max-height: 80%;
+    }
+
+    .home__wave-svg--desktop {
+        display: none;
+    }
+
+    .home__wave-svg--mobile {
+        display: block;
+    }
+}
+
+/* make sure content sits above the wave */
+.home > :not(.home__wave) {
+    position: relative;
+    z-index: 1;
 }
 
 .container {
@@ -683,7 +932,7 @@ const digged = [
 .project-features li {
     position: relative;
     padding-left: 22px;
-    font-family: var(--font-body, 'Inter');
+    font-family: var(--font-body, 'Geist');
     font-size: var(--fs-sm, 0.875rem);
     line-height: 1.5;
     color: var(--color-text-secondary);
@@ -711,6 +960,67 @@ const digged = [
         var(--color-accent) 1px,
         transparent 1px
     );
+}
+
+.repo-grid {
+    margin-top: var(--space-8);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6) var(--space-8);
+    list-style: none;
+    padding: 0;
+}
+
+.repo {
+    display: block;
+    height: 100%;
+    padding: 14px 0 14px 16px;
+    border-left: 1px solid var(--color-border-strong);
+    transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.repo:hover {
+    border-color: var(--color-accent);
+}
+
+.repo-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.repo-name {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--font-body, 'Geist');
+    font-size: var(--fs-base, 1rem);
+    color: var(--color-text);
+}
+
+.repo:hover .repo-name {
+    color: var(--color-accent);
+}
+
+.repo-stars {
+    font-family: var(--font-mono, 'Lettera Mono');
+    font-size: 0.68rem;
+    letter-spacing: var(--ls-wide, 0.05em);
+    color: var(--color-text-muted);
+}
+
+.repo-note {
+    font-family: var(--font-body, 'Geist');
+    font-size: var(--fs-sm, 0.875rem);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 768px) {
+    .repo-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
 }
 
 .digged-head {
@@ -751,6 +1061,7 @@ const digged = [
     flex-wrap: wrap;
     gap: 10px;
     padding-top: 10px;
+    padding-bottom: 10px;
 }
 
 /* Never let a label push a button past the card edge on narrow screens. */

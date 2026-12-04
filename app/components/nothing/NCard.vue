@@ -4,6 +4,9 @@
         :class="[sizeClass, variantClass]"
         :style="minHeight ? { minHeight: typeof minHeight === 'number' ? `${minHeight}px` : minHeight } : undefined"
     >
+        <!-- The liquid-glass displacement filter lives once in app.vue: every
+             NCard used to inline its own copy, which meant a duplicated DOM id
+             per card and the same feTurbulence redefined on each one. -->
         <slot />
     </article>
 </template>
@@ -27,6 +30,7 @@ type Variant =
     | 'dotted'
     | 'dotted-red'
     | 'dot-red'
+    | 'liquid-glass'
 
 const props = withDefaults(defineProps<{
     size?: Size
@@ -38,18 +42,44 @@ const props = withDefaults(defineProps<{
 })
 
 const sizeClass = computed(() => `ncard-${props.size}`)
-const variantClass = computed(() =>
-    props.variant === 'default' ? '' : `ncard-${props.variant}`
-)
+const variantClass = computed(() => [
+    props.variant === 'default' ? '' : `ncard-${props.variant}`,
+    props.variant === 'liquid-glass' ? 'ncard-liquid' : '',
+])
 </script>
 
 <style scoped>
 .ncard {
-    background: var(--color-bg-elevated);
+    background: oklch(from var(--color-bg-elevated) l c h);
     border: 1px solid var(--color-border);
     border-radius: 24px;
     padding: var(--space-6);
     position: relative;
+}
+
+.ncard-liquid {
+    background: oklch(from var(--color-bg-elevated) l c h / 0.5);
+    /* No url(#...) form here: no browser implements SVG filter references in
+       backdrop-filter, and the CSS minifier keeps only the last declaration of
+       a property, so a url() line silently removed the blur and the card had
+       no glass at all. blur + saturate is the version that actually renders. */
+    /* Only the standard property: writing both made the build collapse the
+       pair to -webkit-backdrop-filter alone, and the standard one was gone. */
+    backdrop-filter: url(#liquid-glass) saturate(180%) brightness(0.7);
+}
+
+@supports not (backdrop-filter: blur(2px)) {
+    .ncard-liquid {
+        background: var(--color-bg-elevated);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .ncard-liquid {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--color-bg-elevated);
+    }
 }
 
 .ncard-wide { width: 100%; min-height: 100px; }

@@ -1,104 +1,50 @@
 <template>
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 56 56"
-        role="img"
-        aria-label="Stairs"
-        :width="size"
-        :height="size"
-        class="ndotmatrix"
+    <svg 
+        class="loading-logo"
+        xmlns="http://www.w3.org/2000/svg" 
+        viewBox="0 0 86.15 87.84"
     >
-        <title>Stairs</title>
-        <desc>A staircase climbs from the bottom-left corner to the top-right.</desc>
-
-        <defs>
-            <circle :id="bgId" r="2.4" :fill="bgColor" opacity="0.07" />
-            <circle :id="dotId" r="3.1" :fill="dotColor" />
-        </defs>
-
-        <use
-            v-for="dot in backgroundDots"
-            :key="`bg-${dot.x}-${dot.y}`"
-            :href="`#${bgId}`"
-            :x="dot.x"
-            :y="dot.y"
-        />
-
-        <use
-            v-for="(dot, i) in activeDots"
-            :key="`dot-${i}`"
-            :href="`#${dotId}`"
-            class="dot"
-            :class="dot.delayClass"
-            :x="dot.x"
-            :y="dot.y"
-        />
+        <path class="part part1" fill-rule="evenodd" d="M2.9 40C4 20 22 3 42 2.8S76 15 79.9 31.2C74 47 58 58 41.4 52.6S17 33.5 2.9 40ZM46.2 13.8a14.4 14.4 0 1 1 0 28.8 14.4 14.4 0 1 1 0-28.8Z"/>
+        <path class="part part2" d="M3 41.7C18 42 26 62 24 79.2 10 70 2 56 3 41.7Z"/>
+        <path class="part part3" d="M80.5 34.1C88 62 68 87 41 85.1 62 70 73 58 80.5 34.1Z"/>
     </svg>
 </template>
 
-<script setup lang="ts">
-withDefaults(defineProps<{
-    size?: number | string
-    dotColor?: string
-    bgColor?: string
-}>(), {
-    size: 24,
-    dotColor: '#ffffff',
-    bgColor: '#ffffff'
-})
-
-const uid = useId()
-const bgId = `ndm-stairs-bg-${uid}`
-const dotId = `ndm-stairs-dot-${uid}`
-
-const coords = [6, 17, 28, 39, 50]
-const backgroundDots = coords.flatMap((x) => coords.map((y) => ({ x, y })))
-
-const activeDots = [
-    { x: 50, y: 6, delayClass: 'd04' },
-    { x: 39, y: 17, delayClass: 'd13' },
-    { x: 50, y: 17, delayClass: 'd14' },
-    { x: 28, y: 28, delayClass: 'd22' },
-    { x: 39, y: 28, delayClass: 'd23' },
-    { x: 17, y: 39, delayClass: 'd31' },
-    { x: 28, y: 39, delayClass: 'd32' },
-    { x: 6, y: 50, delayClass: 'd40' },
-    { x: 17, y: 50, delayClass: 'd41' }
-]
-</script>
-
 <style scoped>
-.ndotmatrix {
-    display: inline-block;
-    flex-shrink: 0;
-    vertical-align: middle;
+.loading-logo {
+    width: 150px;
+    height: 120px;
+    animation: breathe 1s ease forwards infinite;
 }
 
-.dot {
-    animation: ndm-stairs 2200ms cubic-bezier(0.25, 1, 0.5, 1) infinite both;
+.part {
+    fill: none;
+    stroke: white;
+    stroke-width: 1.3;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: draw 1s ease forwards, fillin 0.6s ease forwards;
+    animation-fill-mode: forwards;
+    animation-timeline: view();   
+    animation-range-end: 50%;
 }
 
-@keyframes ndm-stairs {
-    0%   { opacity: 0.08; }
-    14%  { opacity: 1; }
-    72%  { opacity: 0.95; }
-    100% { opacity: 0.08; }
+/* draw sequence delay */
+.part1 { animation-delay: 0s, 0.7s; }
+.part2 { animation-delay: 0.1s, 0.8s; }
+.part3 { animation-delay: 0.2s, 1s; }
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .dot {
-        animation: none;
-        opacity: 0.45;
-    }
+@keyframes fillin {
+    from { fill: transparent; }
+    to { fill: #173C76; stroke: #173C76; }
 }
 
-.d04 { animation-delay: 1956ms; }
-.d13 { animation-delay: 1467ms; }
-.d14 { animation-delay: 1711ms; }
-.d22 { animation-delay: 978ms; }
-.d23 { animation-delay: 1222ms; }
-.d31 { animation-delay: 489ms; }
-.d32 { animation-delay: 733ms; }
-.d40 { animation-delay: 0ms; }
-.d41 { animation-delay: 244ms; }
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.01); opacity: 0.8; }
+}
 </style>
